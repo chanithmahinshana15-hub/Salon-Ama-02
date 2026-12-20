@@ -1,0 +1,772 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Salon Ama | Luxury Beauty & Bridal Salon</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Cinzel, Playfair Display, and Poppins -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Playfair+Display:ital,wght@0,500;0,700;1,400&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        obsidian: '#121212',
+                        charcoal: '#1a1a1a',
+                        charcoalLight: '#242424',
+                        gold: {
+                            DEFAULT: '#D4AF37',
+                            light: '#F3E5AB',
+                            dark: '#AA820A',
+                            muted: 'rgba(212, 175, 55, 0.25)'
+                        }
+                    },
+                    fontFamily: {
+                        cinzel: ['Cinzel', 'serif'],
+                        playfair: ['Playfair Display', 'serif'],
+                        poppins: ['Poppins', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Custom Metallic Gold Utilities */
+        body {
+            background-color: #121212;
+            color: #F3E5AB;
+            font-family: 'Poppins', sans-serif;
+            overflow-x: hidden;
+        }
+
+        .text-gold-gradient {
+            background: linear-gradient(135deg, #F3E5AB 0%, #D4AF37 50%, #AA820A 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .bg-gold-gradient {
+            background: linear-gradient(135deg, #F3E5AB 0%, #D4AF37 50%, #B8860B 100%);
+        }
+
+        .bg-gold-gradient:hover {
+            background: linear-gradient(135deg, #FFF3C4 0%, #E5C158 50%, #D4AF37 100%);
+        }
+
+        .border-gold-subtle {
+            border-color: rgba(212, 175, 55, 0.22);
+        }
+
+        .hero-radial {
+            background: radial-gradient(circle at 50% 35%, rgba(212, 175, 55, 0.14) 0%, rgba(26, 26, 26, 0.8) 45%, #121212 85%);
+        }
+
+        /* Subtle Reveal Animation */
+        .reveal {
+            opacity: 0;
+            transform: translateY(24px);
+            transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Sparkle twinkle animation */
+        @keyframes twinkle {
+            0%, 100% { opacity: 0.35; transform: scale(0.92); }
+            50% { opacity: 1; transform: scale(1.08); }
+        }
+        .animate-twinkle {
+            animation: twinkle 3.2s ease-in-out infinite;
+        }
+        .animate-twinkle-delayed {
+            animation: twinkle 4s ease-in-out 1.2s infinite;
+        }
+
+        /* Custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #121212;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #D4AF37;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #F3E5AB;
+        }
+    </style>
+</head>
+<body class="bg-obsidian text-gray-200 antialiased selection:bg-gold selection:text-obsidian">
+
+    <!-- ==================== 1. STICKY NAVIGATION BAR ==================== -->
+    <header id="navbar" class="fixed top-0 left-0 right-0 z-50 transition-all duration-300 bg-obsidian/85 backdrop-blur-md border-b border-gold-subtle">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                
+                <!-- Brand Logo -->
+                <a href="#home" class="flex items-center gap-3 group">
+                    <div class="w-11 h-11 rounded-full border border-gold/60 bg-charcoal flex items-center justify-center shadow-lg shadow-gold/10 group-hover:border-gold transition-colors">
+                        <!-- Custom Gold Crown SVG Motif -->
+                        <svg class="w-6 h-6 text-gold" viewBox="0 0 64 64" fill="currentColor" aria-hidden="true">
+                            <path d="M8 44L14 18L26 30L32 12L38 30L50 18L56 44H8ZM8 48H56V54H8V48Z"/>
+                            <circle cx="14" cy="14" r="3"/>
+                            <circle cx="32" cy="8" r="3"/>
+                            <circle cx="50" cy="14" r="3"/>
+                        </svg>
+                    </div>
+                    <div class="leading-tight">
+                        <div class="flex items-baseline gap-1.5">
+                            <span class="font-playfair italic text-gold text-sm tracking-wider"></span>
+                            <span class="font-playfair italic font-bold text-2xl text-gold-gradient">Ama</span>
+                        </div>
+                        <span class="block font-cinzel text-[10px] tracking-[0.35em] text-gold-light/90 -mt-1">SALON</span>
+                    </div>
+                </a>
+
+                <!-- Desktop Navigation Links -->
+                <nav class="hidden md:flex items-center space-x-7">
+                    <a href="#home" class="text-sm font-medium text-gray-200 hover:text-gold transition-colors">Home</a>
+                    <a href="#services" class="text-sm font-medium text-gray-200 hover:text-gold transition-colors">Services</a>
+                    <a href="#about" class="text-sm font-medium text-gray-200 hover:text-gold transition-colors">About</a>
+                    <a href="#gallery" class="text-sm font-medium text-gray-200 hover:text-gold transition-colors">Gallery</a>
+                    <a href="#contact" class="text-sm font-medium text-gray-200 hover:text-gold transition-colors">Contact</a>
+                    <a href="#book" class="px-5 py-2.5 rounded-full bg-gold-gradient text-obsidian font-semibold text-sm shadow-lg shadow-gold/20 hover:shadow-gold/40 transform hover:-translate-y-0.5 transition-all">
+                        Book Now
+                    </a>
+                </nav>
+
+                <!-- Mobile Hamburger Button -->
+                <button id="mobile-menu-btn" aria-label="Toggle Menu" class="md:hidden p-2.5 rounded-lg border border-gold/40 text-gold hover:bg-charcoalLight transition-colors">
+                    <svg id="menu-icon-open" class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+                    </svg>
+                    <svg id="menu-icon-close" class="w-6 h-6 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+                    </svg>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Dropdown Menu -->
+        <div id="mobile-menu" class="hidden md:hidden bg-charcoal border-b border-gold-subtle px-4 pt-3 pb-6 space-y-2 shadow-2xl">
+            <a href="#home" class="mobile-link block px-4 py-3 rounded-lg text-gray-200 hover:bg-charcoalLight hover:text-gold transition-colors">Home</a>
+            <a href="#services" class="mobile-link block px-4 py-3 rounded-lg text-gray-200 hover:bg-charcoalLight hover:text-gold transition-colors">Services</a>
+            <a href="#about" class="mobile-link block px-4 py-3 rounded-lg text-gray-200 hover:bg-charcoalLight hover:text-gold transition-colors">About</a>
+            <a href="#gallery" class="mobile-link block px-4 py-3 rounded-lg text-gray-200 hover:bg-charcoalLight hover:text-gold transition-colors">Gallery</a>
+            <a href="#contact" class="mobile-link block px-4 py-3 rounded-lg text-gray-200 hover:bg-charcoalLight hover:text-gold transition-colors">Contact</a>
+            <a href="#book" class="mobile-link block text-center mt-3 px-5 py-3 rounded-full bg-gold-gradient text-obsidian font-semibold shadow-md">Book Now</a>
+        </div>
+    </header>
+
+    <!-- ==================== 2. HERO SECTION ==================== -->
+    <section id="home" class="relative min-h-screen flex items-center justify-center pt-24 pb-16 px-4 sm:px-6 lg:px-8 hero-radial overflow-hidden">
+        <!-- Decorative Background Sparkles -->
+        <svg class="absolute top-28 left-8 sm:left-20 w-7 h-7 text-gold/40 animate-twinkle" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M12 0L14.8 9.2L24 12L14.8 14.8L12 24L9.2 14.8L0 12L9.2 9.2L12 0Z"/>
+        </svg>
+        <svg class="absolute top-40 right-10 sm:right-24 w-9 h-9 text-gold-light/30 animate-twinkle-delayed" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M12 0L14.8 9.2L24 12L14.8 14.8L12 24L9.2 14.8L0 12L9.2 9.2L12 0Z"/>
+        </svg>
+        <svg class="absolute bottom-24 left-1/4 w-5 h-5 text-gold/30 animate-twinkle" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M12 0L14.8 9.2L24 12L14.8 14.8L12 24L9.2 14.8L0 12L9.2 9.2L12 0Z"/>
+        </svg>
+
+        <div class="relative z-10 max-w-4xl mx-auto text-center">
+            <!-- Emblem Inspired by Salon Ama Logo -->
+            <div class="mx-auto w-32 h-32 sm:w-36 sm:h-36 mb-7 rounded-full border border-gold/50 bg-charcoal/80 flex items-center justify-center shadow-[0_0_50px_rgba(212,175,55,0.2)] relative">
+                <div class="absolute inset-2 rounded-full border border-gold/25"></div>
+                <svg class="w-20 h-20 text-gold" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                    <defs>
+                        <linearGradient id="heroGold" x1="0%" y1="0%" x2="100%" y2="100%">
+                            <stop offset="0%" stop-color="#F3E5AB"/>
+                            <stop offset="50%" stop-color="#D4AF37"/>
+                            <stop offset="100%" stop-color="#AA820A"/>
+                        </linearGradient>
+                    </defs>
+                    <!-- Crown Silhouette -->
+                    <path d="M22 58L28 32L42 44L50 22L58 44L72 32L78 58H22Z" fill="url(#heroGold)"/>
+                    <rect x="22" y="62" width="56" height="6" rx="3" fill="url(#heroGold)"/>
+                    <circle cx="28" cy="28" r="3" fill="#F3E5AB"/>
+                    <circle cx="50" cy="18" r="3.5" fill="#F3E5AB"/>
+                    <circle cx="72" cy="28" r="3" fill="#F3E5AB"/>
+                    <!-- Accent Stars -->
+                    <path d="M16 40L17.5 44.5L22 46L17.5 47.5L16 52L14.5 47.5L10 46L14.5 44.5L16 40Z" fill="#D4AF37"/>
+                    <path d="M84 40L85.5 44.5L90 46L85.5 47.5L84 52L82.5 47.5L78 46L82.5 44.5L84 40Z" fill="#D4AF37"/>
+                </svg>
+            </div>
+
+            <p class="font-cinzel text-xs sm:text-sm tracking-[0.4em] text-gold uppercase mb-3">
+                Luxury Beauty &amp; Bridal Salon
+            </p>
+
+            <h1 class="font-playfair text-5xl sm:text-6xl md:text-7xl font-bold text-gold-gradient mb-3 drop-shadow-sm">
+                Salon Ama
+            </h1>
+
+            <p class="font-cinzel text-base sm:text-xl text-gold-light/90 tracking-widest mb-6">
+                Enjoy your beauty
+                
+                
+            </p>
+
+            <p class="text-gray-300 text-sm sm:text-base max-w-2xl mx-auto leading-relaxed mb-10">
+               Where beauty meets radiance. Experience bespoke hairstyles, exquisite bridal attire, rejuvenating gold facials, and a captivating artistry that makes you truly feel like a bride.
+            </p>
+
+            <!-- Hero CTAs -->
+            <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+                <a href="#book" class="w-full sm:w-auto px-8 py-3.5 rounded-full bg-gold-gradient text-obsidian font-semibold text-sm sm:text-base shadow-xl shadow-gold/25 hover:shadow-gold/45 transform hover:-translate-y-0.5 transition-all">
+                    Book an Appointment
+                </a>
+                <a href="#services" class="w-full sm:w-auto px-8 py-3.5 rounded-full border border-gold/60 text-gold-light font-medium text-sm sm:text-base hover:bg-gold/10 hover:border-gold transition-all">
+                    Explore Services
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 3. SERVICES SECTION ==================== -->
+    <section id="services" class="py-20 sm:py-24 px-4 sm:px-6 lg:px-8 bg-charcoal relative">
+        <div class="max-w-7xl mx-auto">
+            <!-- Section Header -->
+            <div class="text-center max-w-2xl mx-auto mb-16 reveal">
+                <span class="font-cinzel text-xs tracking-[0.35em] text-gold uppercase">Our Experiences</span>
+                <h2 class="font-playfair text-3xl sm:text-4xl md:text-5xl font-bold text-gold-gradient mt-2 mb-4">
+                    Signature Services
+                </h2>
+                <div class="w-24 h-0.5 bg-gold-gradient mx-auto rounded-full mb-5"></div>
+                <p class="text-gray-300 text-sm sm:text-base">
+                   Experience a range of beauty and self-care treatments, crafted with the utmost precision and a high level of care, using the highest quality products.
+                </p>
+            </div>
+
+            <!-- Services Grid -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7">
+                
+                <!-- Card 1: Hair Care & Styling -->
+                <div class="reveal group bg-obsidian/90 rounded-2xl p-7 border border-gold-subtle hover:border-gold/70 transition-all duration-300 hover:-translate-y-1.5 shadow-lg hover:shadow-[0_10px_30px_rgba(212,175,55,0.12)]">
+                    <div class="w-13 h-13 w-12 h-12 rounded-xl bg-charcoalLight border border-gold/30 flex items-center justify-center text-gold mb-5 group-hover:bg-gold-gradient group-hover:text-obsidian transition-colors">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M14.121 14.121L19 19m-7-7l7-7m-7 7l-2.879 2.879M12 12L9.121 9.121m0 5.758a3 3 0 10-4.243 4.243 3 3 0 004.243-4.243zm0-5.758a3 3 0 10-4.243-4.243 3 3 0 004.243 4.243z"/>
+                        </svg>
+                    </div>
+                    <h3 class="font-cinzel text-xl font-semibold text-gold-light mb-3">Hair Care &amp; Styling</h3>
+                    <p class="text-gray-400 text-sm leading-relaxed mb-4">
+                        Precision cuts, vibrant coloring, keratin smoothing, rebonding, and deep restorative hair treatments for lustrous, healthy locks.
+                    </p>
+                    <ul class="space-y-1.5 text-xs text-gray-300">
+                        <li class="flex items-center gap-2"><span class="text-gold">✦</span> Cuts, Layers &amp; Blow-dry</li>
+                        <li class="flex items-center gap-2"><span class="text-gold">✦</span> Coloring &amp; Highlights</li>
+                        <li class="flex items-center gap-2"><span class="text-gold">✦</span> Keratin, Rebonding &amp; Hair Spa</li>
+                    </ul>
+                </div>
+
+                <!-- Card 2: Bridal & Dressing -->
+                <div class="reveal group bg-obsidian/90 rounded-2xl p-7 border border-gold-subtle hover:border-gold/70 transition-all duration-300 hover:-translate-y-1.5 shadow-lg hover:shadow-[0_10px_30px_rgba(212,175,55,0.12)]">
+                    <div class="w-12 h-12 rounded-xl bg-charcoalLight border border-gold/30 flex items-center justify-center text-gold mb-5 group-hover:bg-gold-gradient group-hover:text-obsidian transition-colors">
+                        <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 64 64">
+                            <path d="M8 44L14 18L26 30L32 12L38 30L50 18L56 44H8ZM8 48H56V54H8V48Z"/>
+                        </svg>
+                    </div>
+                    <h3 class="font-cinzel text-xl font-semibold text-gold-light mb-3">Bridal &amp; Dressing</h3>
+                    <p class="text-gray-400 text-sm leading-relaxed mb-4">
+                        Timeless elegance for your unforgettable day. Complete bridal packages combining traditional grace and modern glamour.
+                    </p>
+                    <ul class="space-y-1.5 text-xs text-gray-300">
+                        <li class="flex items-center gap-2"><span class="text-gold">✦</span> Traditional &amp; Modern Bridal</li>
+                        <li class="flex items-center gap-2"><span class="text-gold">✦</span> Bridesmaids &amp; Homecoming</li>
+                        <li class="flex items-center gap-2"><span class="text-gold">✦</span> Expert Saree &amp; Osariya Draping</li>
+                    </ul>
+                </div>
+
+                <!-- Card 3: Skincare & Facials -->
+                <div class="reveal group bg-obsidian/90 rounded-2xl p-7 border border-gold-subtle hover:border-gold/70 transition-all duration-300 hover:-translate-y-1.5 shadow-lg hover:shadow-[0_10px_30px_rgba(212,175,55,0.12)]">
+                    <div class="w-12 h-12 rounded-xl bg-charcoalLight border border-gold/30 flex items-center justify-center text-gold mb-5 group-hover:bg-gold-gradient group-hover:text-obsidian transition-colors">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z"/>
+                        </svg>
+                    </div>
+                    <h3 class="font-cinzel text-xl font-semibold text-gold-light mb-3">Skincare &amp; Facials</h3>
+                    <p class="text-gray-400 text-sm leading-relaxed mb-4">
+                        Reveal a luminous complexion with our revitalizing facials, gentle clean-ups, and skin brightening therapies.
+                    </p>
+                    <ul class="space-y-1.5 text-xs text-gray-300">
+                        <li class="flex items-center gap-2"><span class="text-gold">✦</span> Gold Glow Facials & Normal Facials</li>
+                        <li class="flex items-center gap-2"><span class="text-gold">✦</span> Deep Cleansing &amp; Clean-ups</li>
+                        <li class="flex items-center gap-2"><span class="text-gold">✦</span> Brightening &amp; Hydration Care</li>
+                    </ul>
+                </div>
+
+                <!-- Card 4: Makeup & Glamour -->
+                <div class="reveal group bg-obsidian/90 rounded-2xl p-7 border border-gold-subtle hover:border-gold/70 transition-all duration-300 hover:-translate-y-1.5 shadow-lg hover:shadow-[0_10px_30px_rgba(212,175,55,0.12)]">
+                    <div class="w-12 h-12 rounded-xl bg-charcoalLight border border-gold/30 flex items-center justify-center text-gold mb-5 group-hover:bg-gold-gradient group-hover:text-obsidian transition-colors">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M12 3l2.4 7.4H22l-6 4.4 2.3 7.2L12 17.6 5.7 22l2.3-7.2-6-4.4h7.6L12 3z"/>
+                        </svg>
+                    </div>
+                    <h3 class="font-cinzel text-xl font-semibold text-gold-light mb-3">Makeup &amp; Glamour</h3>
+                    <p class="text-gray-400 text-sm leading-relaxed mb-4">
+                        Flawless, long-lasting makeup looks designed to highlight your natural beauty for every special occasion.
+                    </p>
+                    <ul class="space-y-1.5 text-xs text-gray-300">
+                        <li class="flex items-center gap-2"><span class="text-gold">✦</span> Party &amp; Evening Makeup</li>
+                        <li class="flex items-center gap-2"><span class="text-gold">✦</span> Photoshoot
+                        </li>
+                        <li class="flex items-center gap-2"><span class="text-gold">✦</span> Complete Event Styling</li>
+                    </ul>
+                </div>
+
+                <!-- Card 5: Nail Care & Manicures -->
+                <div class="reveal group bg-obsidian/90 rounded-2xl p-7 border border-gold-subtle hover:border-gold/70 transition-all duration-300 hover:-translate-y-1.5 shadow-lg hover:shadow-[0_10px_30px_rgba(212,175,55,0.12)]">
+                    <div class="w-12 h-12 rounded-xl bg-charcoalLight border border-gold/30 flex items-center justify-center text-gold mb-5 group-hover:bg-gold-gradient group-hover:text-obsidian transition-colors">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M7 21a4 4 0 01-4-4V5a2 2 0 012-2h4a2 2 0 012 2v12a4 4 0 01-4 4zm0 0h12a2 2 0 002-2v-4a2 2 0 00-2-2h-2.343M11 7.343l1.657-1.657a2 2 0 012.828 0l2.829 2.829a2 2 0 010 2.828l-8.486 8.485M7 17h.01"/>
+                        </svg>
+                    </div>
+                    <h3 class="font-cinzel text-xl font-semibold text-gold-light mb-3">Pedicures &amp; Manicures</h3>
+                    <p class="text-gray-400 text-sm leading-relaxed mb-4">
+                       Pamper your hands and feet with luxurious manicure and pedicure treatments.
+                    </p>
+                    <ul class="space-y-1.5 text-xs text-gray-300">
+                        <li class="flex items-center gap-2"><span class="text-gold">✦</span>Manicures</li>
+                        <li class="flex items-center gap-2"><span class="text-gold">✦</span>  Pedicures</li>
+                    </ul>
+                </div>
+
+                <!-- Card 6: Waxing & Threading -->
+                <div class="reveal group bg-obsidian/90 rounded-2xl p-7 border border-gold-subtle hover:border-gold/70 transition-all duration-300 hover:-translate-y-1.5 shadow-lg hover:shadow-[0_10px_30px_rgba(212,175,55,0.12)]">
+                    <div class="w-12 h-12 rounded-xl bg-charcoalLight border border-gold/30 flex items-center justify-center text-gold mb-5 group-hover:bg-gold-gradient group-hover:text-obsidian transition-colors">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/>
+                        </svg>
+                    </div>
+                    <h3 class="font-cinzel text-xl font-semibold text-gold-light mb-3">Waxing &amp; Threading</h3>
+                    <p class="text-gray-400 text-sm leading-relaxed mb-4">
+                        Gentle, hygienic grooming services for silky-smooth skin and perfectly sculpted eyebrows that frame your face.
+                    </p>
+                    <ul class="space-y-1.5 text-xs text-gray-300">
+                        <li class="flex items-center gap-2"><span class="text-gold">✦</span> Precision Eyebrow Shaping</li>
+                        <li class="flex items-center gap-2"><span class="text-gold">✦</span> Full Face Threading</li>
+                        <li class="flex items-center gap-2"><span class="text-gold">✦</span> Smooth &amp; Gentle Body Waxing</li>
+                    </ul>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 4. ABOUT SALON AMA ==================== -->
+    <section id="about" class="py-20 sm:py-24 px-4 sm:px-6 lg:px-8 bg-obsidian relative">
+        <div class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 items-center">
+            
+            <!-- Decorative Brand Card -->
+            <div class="reveal relative">
+                <div class="rounded-3xl bg-gradient-to-br from-charcoalLight via-charcoal to-obsidian border border-gold/40 p-10 sm:p-12 text-center shadow-2xl relative overflow-hidden">
+                    <div class="absolute -top-12 -right-12 w-40 h-40 rounded-full bg-gold/10 blur-2xl"></div>
+                    <div class="absolute -bottom-12 -left-12 w-40 h-40 rounded-full bg-gold/10 blur-2xl"></div>
+                    
+                    <svg class="w-16 h-16 text-gold mx-auto mb-6" viewBox="0 0 64 64" fill="currentColor" aria-hidden="true">
+                        <path d="M8 44L14 18L26 30L32 12L38 30L50 18L56 44H8ZM8 48H56V54H8V48Z"/>
+                        <circle cx="14" cy="14" r="3"/>
+                        <circle cx="32" cy="8" r="3"/>
+                        <circle cx="50" cy="14" r="3"/>
+                    </svg>
+                    <h3 class="font-playfair italic text-4xl sm:text-5xl text-gold-gradient font-bold mb-2"> Ama</h3>
+                    <p class="font-cinzel tracking-[0.45em] text-gold-light text-sm mb-8">SALON</p>
+                    
+                    <div class="grid grid-cols-3 gap-4 border-t border-gold-subtle pt-6">
+                        <div>
+                            <p class="font-cinzel text-xl sm:text-2xl font-bold text-gold">Premium</p>
+                            <p class="text-[11px] text-gray-400 uppercase tracking-wider mt-1">Care</p>
+                        </div>
+                        <div>
+                            <p class="font-cinzel text-xl sm:text-2xl font-bold text-gold">The Best</p>
+                            <p class="text-[11px] text-gray-400 uppercase tracking-wider mt-1"> experience</p>
+                        </div>
+                        <div>
+                            <p class="font-cinzel text-xl sm:text-2xl font-bold text-gold">Bespoke</p>
+                            <p class="text-[11px] text-gray-400 uppercase tracking-wider mt-1">Styling</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Story Text -->
+            <div class="reveal">
+                <span class="font-cinzel text-xs tracking-[0.35em] text-gold uppercase">Our Story</span>
+                <h2 class="font-playfair text-3xl sm:text-4xl md:text-5xl font-bold text-gold-gradient mt-2 mb-6">
+                    About Salon Ama
+                </h2>
+                <p class="text-gray-300 leading-relaxed mb-5">
+                    At <strong class="text-gold-light font-semibold">Salon Ama</strong>, We believe that beauty is a celebration of your individuality. Inspired by our logo, our mission is to provide a luxurious styling experience for every client.
+                </p>
+                <p class="text-gray-400 leading-relaxed mb-8">
+                   We blend personalized hairstyling and radiant skincare rituals with stunning bridal styling and modern techniques—all delivered with attentive hospitality. Every appointment is tailored specifically to your personal style, comfort, and the unique requirements of your special occasion.
+                </p>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div class="flex items-start gap-3 bg-charcoal p-4 rounded-xl border border-gold-subtle">
+                        <span class="text-gold text-lg">✦</span>
+                        <div>
+                            <h4 class="font-cinzel text-sm font-semibold text-gold-light">Personalized Styling</h4>
+                            <p class="text-xs text-gray-400 mt-0.5">Planning based on your unique characteristics.</p>
+                        </div>
+                    </div>
+                    <div class="flex items-start gap-3 bg-charcoal p-4 rounded-xl border border-gold-subtle">
+                        <span class="text-gold text-lg">✦</span>
+                        <div>
+                            <h4 class="font-cinzel text-sm font-semibold text-gold-light">Best Products</h4>
+                            <p class="text-xs text-gray-400 mt-0.5">Trusted, skin-friendly formulas for lasting radiance.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== GALLERY / SHOWCASE SECTION ==================== -->
+    <section id="gallery" class="py-20 sm:py-24 px-4 sm:px-6 lg:px-8 bg-charcoal">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center max-w-2xl mx-auto mb-14 reveal">
+                <span class="font-cinzel text-xs tracking-[0.35em] text-gold uppercase">Inspiration</span>
+                <h2 class="font-playfair text-3xl sm:text-4xl md:text-5xl font-bold text-gold-gradient mt-2 mb-4">
+                    The Best Showcase
+                </h2>
+                <div class="w-24 h-0.5 bg-gold-gradient mx-auto rounded-full mb-5"></div>
+                <p class="text-gray-300 text-sm sm:text-base">
+                    A glimpse into the artistry and elegance we craft daily. Follow us on TikTok &amp; Facebook for our latest client transformations!
+                </p>
+            </div>
+
+            <!-- Stylish Gradient Showcase Cards -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 reveal">
+                <div class="group relative h-64 rounded-2xl overflow-hidden border border-gold-subtle hover:border-gold/80 transition-all bg-gradient-to-br from-[#2a2210] via-charcoal to-obsidian p-6 flex flex-col justify-between">
+                    <span class="text-gold/70 font-cinzel text-xs tracking-widest uppercase">01 / Bridal</span>
+                    <div>
+                        <img src=" C:\Users\U S E R\Desktop\New folder (3)\WhatsApp Image 2026-10-14 at 11.45.46.jpeg" >
+                        <img src="C:\Users\U S E R\Desktop\New folder (3)\WhatsApp Image 2026-10-14 at 11.45.43.jpeg">
+                         
+                         
+                        <h3 class="font-playfair text-2xl text-gold-light font-semibold mb-1">Timeless Brides</h3>
+                        <p class="text-xs text-gray-400">Classic Osariya &amp; modern bridal artistry.</p>
+                    </div>
+                </div>
+                <div class="group relative h-64 rounded-2xl overflow-hidden border border-gold-subtle hover:border-gold/80 transition-all bg-gradient-to-br from-[#1f1c16] via-obsidian to-[#2b2312] p-6 flex flex-col justify-between">
+                    <span class="text-gold/70 font-cinzel text-xs tracking-widest uppercase">02 / Hair</span>
+                    <div>
+                        <img src="C:\Users\U S E R\Desktop\New folder (3)\WhatsApp Image 2026-10-27 at 16.46.20 (1).jpeg "> 
+                        <h3 class="font-playfair text-2xl text-gold-light font-semibold mb-1">Silky Transformations</h3>
+                        <p class="text-xs text-gray-400">Keratin, rebonding &amp; rich color blends.</p>
+                    </div>
+                </div>
+                <div class="group relative h-64 rounded-2xl overflow-hidden border border-gold-subtle hover:border-gold/80 transition-all bg-gradient-to-br from-obsidian via-[#241f14] to-charcoal p-6 flex flex-col justify-between">
+                    <span class="text-gold/70 font-cinzel text-xs tracking-widest uppercase">03 / Glow</span>
+                    <div>
+                        <h3 class="font-playfair text-2xl text-gold-light font-semibold mb-1">Radiant Facials</h3>
+                        <p class="text-xs text-gray-400"> gold &amp; brightening skin rituals.</p>
+                    </div>
+                </div>
+                <div class="group relative h-64 rounded-2xl overflow-hidden border border-gold-subtle hover:border-gold/80 transition-all bg-gradient-to-br from-[#2d2413] via-charcoal to-obsidian p-6 flex flex-col justify-between">
+                    <span class="text-gold/70 font-cinzel text-xs tracking-widest uppercase">04 / Dressing</span>
+                    <div>
+                        <h3 class="font-playfair text-2xl text-gold-light font-semibold mb-1">Normal Dressing</h3>
+                        <p class="text-xs text-gray-400">Pre Shoot &amp; Birthday Shoot </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 5. INTERACTIVE APPOINTMENT BOOKING FORM ==================== -->
+    <section id="book" class="py-20 sm:py-24 px-4 sm:px-6 lg:px-8 bg-obsidian relative">
+        <div class="max-w-4xl mx-auto">
+            <div class="text-center mb-12 reveal">
+                <span class="font-cinzel text-xs tracking-[0.35em] text-gold uppercase">Reservations</span>
+                <h2 class="font-playfair text-3xl sm:text-4xl md:text-5xl font-bold text-gold-gradient mt-2 mb-4">
+                    Book an Appointment
+                </h2>
+                <div class="w-24 h-0.5 bg-gold-gradient mx-auto rounded-full mb-5"></div>
+                <p class="text-gray-300 text-sm sm:text-base">
+                    Book below to ensure the best possible care experience; please confirm the time reserved for you.
+                </p>
+            </div>
+
+            <form id="booking-form" class="reveal bg-charcoal rounded-3xl p-6 sm:p-10 border border-gold-subtle shadow-2xl space-y-6">
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                    <!-- Full Name -->
+                    <div>
+                        <label for="clientName" class="block font-cinzel text-xs tracking-wider text-gold-light mb-2">Full Name *</label>
+                        <input type="text" id="clientName" required placeholder="e.g., Ayesha Perera"
+                            class="w-full px-4 py-3 rounded-xl bg-obsidian border border-gold-subtle text-gray-100 placeholder-gray-500 focus:outline-none focus:border-gold focus:ring-1 focus:ring-gold transition-colors">
+                    </div>
+                    <!-- Phone Number -->
+                    <div>
+                        <label for="clientPhone" class="block font-cinzel text-xs tracking-wider text-gold-light mb-2">Phone Number *</label>
+                        <input type="tel" id="clientPhone" required placeholder="e.g., 077 123 4567"
+                            class="w-full px-4 py-3 rounded-xl bg-obsidian border border-gold-subtle text-gray-100 placeholder-gray-500 focus:outline-none focus:border-gold focus:ring-1 focus:ring-gold transition-colors">
+                    </div>
+                </div>
+
+                <!-- Service Selection -->
+                <div>
+                    <label for="serviceSelect" class="block font-cinzel text-xs tracking-wider text-gold-light mb-2">Select Service *</label>
+                    <select id="serviceSelect" required
+                        class="w-full px-4 py-3 rounded-xl bg-obsidian border border-gold-subtle text-gray-100 focus:outline-none focus:border-gold focus:ring-1 focus:ring-gold transition-colors">
+                        <option value="" disabled selected>Choose a treatment...</option>
+                        <option value="Hair Care & Styling">Hair Care &amp; Styling (Cut, Color, Keratin, Rebonding)</option>
+                        <option value="Bridal & Dressing">Bridal &amp; Dressing (Bridal, Bridesmaids, Saree Draping)</option>
+                        <option value="Skincare & Facials">Skincare &amp; Facials (Gold Facial ,Normal  Facial, Clean-up, Brightening)</option>
+                        <option value="Makeup & Glamour">Makeup &amp; Glamour (Party, Photoshoot, Event)</option>
+                        <option value=" Pedicures & Manicures">Pedicures &amp; Manicures </option>
+                        <option value="Waxing & Threading">Waxing &amp; Threading</option>
+                    </select>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                    <!-- Preferred Date -->
+                    <div>
+                        <label for="bookingDate" class="block font-cinzel text-xs tracking-wider text-gold-light mb-2">Preferred Date *</label>
+                        <input type="date" id="bookingDate" required
+                            class="w-full px-4 py-3 rounded-xl bg-obsidian border border-gold-subtle text-gray-100 focus:outline-none focus:border-gold focus:ring-1 focus:ring-gold transition-colors [color-scheme:dark]">
+                    </div>
+                    <!-- Preferred Time -->
+                    <div>
+                        <label for="bookingTime" class="block font-cinzel text-xs tracking-wider text-gold-light mb-2">Preferred Time *</label>
+                         <input type="tel" id="bookingTime" required placeholder="e.g.,9.00"
+                            class="w-full px-4 py-3 rounded-xl bg-obsidian border border-gold-subtle text-gray-100 placeholder-gray-500 focus:outline-none focus:border-gold focus:ring-1 focus:ring-gold transition-colors">
+                    </div>
+                </div>
+
+                <!-- Special Notes -->
+                <div>
+                    <label for="bookingNotes" class="block font-cinzel text-xs tracking-wider text-gold-light mb-2">Special Notes (Optional)</label>
+                    <textarea id="bookingNotes" rows="3" placeholder="Any specific requests, bridal date details, or hair preferences..."
+                        class="w-full px-4 py-3 rounded-xl bg-obsidian border border-gold-subtle text-gray-100 placeholder-gray-500 focus:outline-none focus:border-gold focus:ring-1 focus:ring-gold transition-colors resize-none"></textarea>
+                </div>
+
+                <button type="submit" class="w-full py-4 rounded-full bg-gold-gradient text-obsidian font-semibold text-base shadow-xl shadow-gold/20 hover:shadow-gold/40 transform hover:-translate-y-0.5 transition-all">
+                    Confirm Appointment Request
+                </button>
+            </form>
+        </div>
+    </section>
+
+    <!-- ==================== 6. SOCIAL MEDIA & CONNECT SECTION ==================== -->
+    <section id="contact" class="py-20 sm:py-24 px-4 sm:px-6 lg:px-8 bg-charcoal border-t border-gold-subtle">
+        <div class="max-w-5xl mx-auto text-center">
+            <div class="reveal mb-12">
+                <span class="font-cinzel text-xs tracking-[0.35em] text-gold uppercase">Stay Connected</span>
+                <h2 class="font-playfair text-3xl sm:text-4xl md:text-5xl font-bold text-gold-gradient mt-2 mb-4">
+                    Follow Salon Ama
+                </h2>
+                <div class="w-24 h-0.5 bg-gold-gradient mx-auto rounded-full mb-5"></div>
+                <p class="text-gray-300 text-sm sm:text-base max-w-xl mx-auto">
+                   Explore our latest bridal looks, hairstyles, beauty tips, and special offers on our official social media channels.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-6 max-w-3xl mx-auto reveal">
+                <!-- Facebook Card -->
+                <a href="https://www.facebook.com/share/1H6ZdN983i/" target="_blank" rel="noopener noreferrer"
+                    class="group flex items-center justify-between p-6 sm:p-7 rounded-2xl bg-obsidian border border-gold-subtle hover:border-gold transition-all duration-300 hover:-translate-y-1 shadow-lg hover:shadow-[0_10px_30px_rgba(212,175,55,0.15)] text-left">
+                    <div class="flex items-center gap-4">
+                        <div class="w-13 h-13 w-12 h-12 rounded-xl bg-charcoalLight border border-gold/40 flex items-center justify-center text-gold group-hover:bg-gold-gradient group-hover:text-obsidian transition-colors">
+                            <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M22 12c0-5.52-4.48-10-10-10S2 6.48 2 12c0 4.84 3.44 8.87 8 9.8V15H8v-3h2V9.5C10 7.57 11.57 6 13.5 6H16v3h-2c-.55 0-1 .45-1 1v2h3v3h-3v6.95c5.05-.5 9-4.76 9-9.95z"/>
+                            </svg>
+                        </div>
+                        <div>
+                            <h3 class="font-cinzel text-lg font-semibold text-gold-light">Facebook</h3>
+                            <p class="text-xs text-gray-400">Salon Ama Official Page</p>
+                        </div>
+                    </div>
+                    <span class="text-gold text-xl group-hover:translate-x-1 transition-transform">&rarr;</span>
+                </a>
+
+                <!-- TikTok Card -->
+                <a href="https://tiktok.com/@salon.ama04" target="_blank" rel="noopener noreferrer"
+                    class="group flex items-center justify-between p-6 sm:p-7 rounded-2xl bg-obsidian border border-gold-subtle hover:border-gold transition-all duration-300 hover:-translate-y-1 shadow-lg hover:shadow-[0_10px_30px_rgba(212,175,55,0.15)] text-left">
+                    <div class="flex items-center gap-4">
+                        <div class="w-12 h-12 rounded-xl bg-charcoalLight border border-gold/40 flex items-center justify-center text-gold group-hover:bg-gold-gradient group-hover:text-obsidian transition-colors">
+                            <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z"/>
+                            </svg>
+                        </div>
+                        <div>
+                            <h3 class="font-cinzel text-lg font-semibold text-gold-light">TikTok</h3>
+                            <p class="text-xs text-gray-400">tiktok.com/@salon.ama04</p>
+                        </div>
+                    </div>
+                    <span class="text-gold text-xl group-hover:translate-x-1 transition-transform">&rarr;</span>
+                </a>
+                <!-- whatsapp Card -->
+                <a href="https://wa.me/message/WRCDSQAY2TWCD1" target="_blank" rel="noopener noreferrer"
+                    class="group flex items-center justify-between p-6 sm:p-7 rounded-2xl bg-obsidian border border-gold-subtle hover:border-gold transition-all duration-300 hover:-translate-y-1 shadow-lg hover:shadow-[0_10px_30px_rgba(212,175,55,0.15)] text-left">
+                    <div class="flex items-center gap-4">
+                        <div class="w-12 h-12 rounded-xl bg-charcoalLight border border-gold/40 flex items-center justify-center text-gold group-hover:bg-gold-gradient group-hover:text-obsidian transition-colors">
+                            <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24">
+                                
+                            </svg>
+                        </div>
+                        <div>
+                            <h3 class="font-cinzel text-lg font-semibold text-gold-light">Whatsapp</h3>
+                            <p class="text-xs text-gray-400">Whatsapp NO.</p>
+                        </div>
+                    </div>
+                    <span class="text-gold text-xl group-hover:translate-x-1 transition-transform">&rarr;</span>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 7. MINIMALIST FOOTER ==================== -->
+    <footer class="bg-obsidian border-t border-gold-subtle py-12 px-4 sm:px-6 lg:px-8">
+        <div class="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-6">
+            <!-- Brand -->
+            <div class="text-center md:text-left">
+                <span class="font-playfair italic font-bold text-2xl text-gold-gradient">Ama</span>
+                <span class="font-cinzel text-xs tracking-[0.3em] text-gold-light ml-1.5">SALON</span>
+                <p class="text-xs text-gray-500 mt-1">&copy; 2026 Salon Ama. All Rights Reserved.</p>
+            </div>
+
+            <!-- Quick Links -->
+            <div class="flex flex-wrap justify-center gap-6 text-xs text-gray-400">
+                <a href="#home" class="hover:text-gold transition-colors">Home</a>
+                <a href="#services" class="hover:text-gold transition-colors">Services</a>
+                <a href="#about" class="hover:text-gold transition-colors">About</a>
+                <a href="#gallery" class="hover:text-gold transition-colors">Gallery</a>
+                <a href="#book" class="hover:text-gold transition-colors">Book Now</a>
+            </div>
+
+            <!-- Social Icons -->
+            <div class="flex items-center gap-4">
+                <a href="https://www.facebook.com/share/1H6ZdN983i/" target="_blank" rel="noopener noreferrer" aria-label="Salon Ama Facebook"
+                    class="w-10 h-10 rounded-full border border-gold/40 flex items-center justify-center text-gold hover:bg-gold-gradient hover:text-obsidian transition-colors">
+                    <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
+                        <path d="M22 12c0-5.52-4.48-10-10-10S2 6.48 2 12c0 4.84 3.44 8.87 8 9.8V15H8v-3h2V9.5C10 7.57 11.57 6 13.5 6H16v3h-2c-.55 0-1 .45-1 1v2h3v3h-3v6.95c5.05-.5 9-4.76 9-9.95z"/>
+                    </svg>
+                </a>
+                <a href="https://tiktok.com/@salon.ama04" target="_blank" rel="noopener noreferrer" aria-label="Salon Ama TikTok"
+                    class="w-10 h-10 rounded-full border border-gold/40 flex items-center justify-center text-gold hover:bg-gold-gradient hover:text-obsidian transition-colors">
+                    <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
+                        <path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z"/>
+                    </svg>
+                </a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ==================== CONFIRMATION MODAL ==================== -->
+    <div id="confirmation-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 backdrop-blur-sm p-4">
+        <div class="bg-charcoal border border-gold/60 rounded-3xl max-w-md w-full p-8 text-center shadow-[0_0_50px_rgba(212,175,55,0.2)] transform transition-all">
+            <div class="w-16 h-16 rounded-full bg-gold-gradient text-obsidian flex items-center justify-center mx-auto mb-5 shadow-lg">
+                <svg class="w-8 h-8" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/>
+                </svg>
+            </div>
+            <h3 class="font-playfair text-2xl font-bold text-gold-gradient mb-2">Appointment Received!</h3>
+            <p id="modal-summary" class="text-sm text-gray-300 leading-relaxed mb-6">
+                Thank you for choosing Salon Ama. Your request has been noted.
+            </p>
+            <button id="close-modal-btn" class="w-full py-3 rounded-full bg-gold-gradient text-obsidian font-semibold text-sm hover:opacity-95 transition-opacity">
+                Close
+            </button>
+        </div>
+    </div>
+
+    <!-- ==================== JAVASCRIPT INTERACTIVITY ==================== -->
+    <script>
+        // Mobile Hamburger Menu Toggle
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const menuIconOpen = document.getElementById('menu-icon-open');
+        const menuIconClose = document.getElementById('menu-icon-close');
+        const mobileLinks = document.querySelectorAll('.mobile-link');
+
+        function toggleMobileMenu() {
+            const isHidden = mobileMenu.classList.contains('hidden');
+            mobileMenu.classList.toggle('hidden');
+            menuIconOpen.classList.toggle('hidden', isHidden);
+            menuIconClose.classList.toggle('hidden', !isHidden);
+        }
+
+        mobileMenuBtn.addEventListener('click', toggleMobileMenu);
+        mobileLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                if (!mobileMenu.classList.contains('hidden')) {
+                    toggleMobileMenu();
+                }
+            });
+        });
+
+        // Set minimum date for booking input to today
+        const dateInput = document.getElementById('bookingDate');
+        if (dateInput) {
+            const today = new Date().toISOString().split('T')[0];
+            dateInput.setAttribute('min', today);
+        }
+
+        // Interactive Booking Form Submission & Modal
+        const bookingForm = document.getElementById('booking-form');
+        const modal = document.getElementById('confirmation-modal');
+        const modalSummary = document.getElementById('modal-summary');
+        const closeModalBtn = document.getElementById('close-modal-btn');
+
+        bookingForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+            const name = document.getElementById('clientName').value.trim();
+            const phone = document.getElementById('clientPhone').value.trim();
+            const service = document.getElementById('serviceSelect').value;
+            const date = document.getElementById('bookingDate').value;
+            const time = document.getElementById('bookingTime').value;
+
+            modalSummary.innerHTML = `
+                Thank you, <span class="text-gold-light font-semibold">${name}</span>! Your request for 
+                <span class="text-gold-light font-semibold">${service}</span> on 
+                <span class="text-gold-light font-semibold">${date}</span> at 
+                <span class="text-gold-light font-semibold">${time}</span> has been submitted. 
+                We will reach out to <span class="text-gold-light font-semibold">${phone}</span> to confirm your slot.
+            `;
+
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            bookingForm.reset();
+        });
+
+        function closeModal() {
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        closeModalBtn.addEventListener('click', closeModal);
+        modal.addEventListener('click', function(e) {
+            if (e.target === modal) closeModal();
+        });
+
+        // Scroll Reveal Animation using Intersection Observer
+        const revealElements = document.querySelectorAll('.reveal');
+        const revealObserver = new IntersectionObserver((entries, observer) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.12 });
+
+        revealElements.forEach(el => revealObserver.observe(el));
+    </script>
+</body>
+</html>
